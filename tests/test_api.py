@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 
 from app.main import COURSES, app, parse_time
 
-from engine.main import build_course
+from engine.course import build_course
 
 client = TestClient(app)
 
