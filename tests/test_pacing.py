@@ -2,7 +2,7 @@ import numpy as np
 
 from engine.course import Course
 from engine.models import finish_time
-from engine.pacing import compare_strategies, effort_profile, simulate
+from engine.pacing import compare_strategies, effort_profile, simulate, time_breakdown
 
 BASE = 340.0  # s/km
 

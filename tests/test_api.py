@@ -11,7 +11,7 @@ from engine.course import build_course
 client = TestClient(app)
 
 def test_every_course_loads():
-    for course_id, info in COURSES.item():
+    for course_id, info in COURSES.items():
         course = build_course(info["file"], official_distance=info["distance"])
         assert abs(course.total_distance - info["distance"]) < 200, course_id
         assert len(course.lat) == len(course.elevation), course_id
@@ -58,7 +58,7 @@ def test_simulate_with_manual_fitness():
     assert body["insights"]["climb"]["end_km"] > body["insights"]["climb"]["start_km"]
     assert body["insights"]["weather"]["hot"] is False
     b = body["breakdown"]
-    assert b["flat_fitness_s"] + b["hills_s"] + b["heat_s"] + b["fatique_s"] == b["planned_s"]
+    assert b["flat_fitness_s"] + b["hills_s"] + b["heat_s"] + b["fatigue_s"] == b["planned_s"]
 
 def test_simulate_with_uploaded_run():
     files = [("runs", ("run.tcx", make_tcx(), "application/xml"))]
